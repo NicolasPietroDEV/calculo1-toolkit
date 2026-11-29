@@ -1,5 +1,7 @@
 # Cálculo 1 — toolkit de estudo
 
+**[Abrir o toolkit →](https://nicolaspietrodev.github.io/calculo1-toolkit/)**
+
 Derivadas, integrais, limites, áreas e sólidos de revolução num só lugar — com resultado **simbólico**, conferência **numérica** e gráfico ao vivo.
 
 ![Aba Gráfico](docs/grafico.png)
@@ -65,6 +67,12 @@ Build de produção:
 ```bash
 npm run build    # gera dist/
 npm run preview
+```
+
+Publicar no GitHub Pages (branch `gh-pages`):
+
+```bash
+npm run deploy
 ```
 
 Requisitos: Node 18+.
