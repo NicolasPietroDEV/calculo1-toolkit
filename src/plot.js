@@ -213,7 +213,7 @@ export class Plot {
     /* rótulos dos eixos */
     const tickFont = 11.5
     for (const t of xt) {
-      if (t < d.x0 || t > d.x1) continue
+      if (t < d.x0 || t > d.x1 || Math.abs(t) < 1e-12) continue
       const yy = showX ? zeroY + 15 : pad.t + ih + 15
       parts.push(
         `<text x="${X(t).toFixed(1)}" y="${yy.toFixed(1)}" font-size="${tickFont}" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">${esc(numTick(t))}</text>`

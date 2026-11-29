@@ -147,11 +147,12 @@ export function mount(host) {
       kpi('média no intervalo', fmt(r.mean, 5), '', 'valor médio de f')
 
     const rows = []
-    for (const z of r.zero.slice(0, 6)) rows.push(['raiz', `x = ${fmt(z)}`, { text: `f = ${fmt(ctx.fn(z), 3)}`, cls: 'good' }])
-    if (Number.isFinite(r.max)) rows.push(['máximo', `x = ${fmt(r.xmax)}`, { text: fmt(r.max, 5), cls: 'good' }])
-    if (Number.isFinite(r.min)) rows.push(['mínimo', `x = ${fmt(r.xmin)}`, { text: fmt(r.min, 5), cls: 'bad' }])
-    rows.push(['extremos', `${r.zero.length} raiz(es) no intervalo`, ''])
-    host.querySelector('#marks').innerHTML = table(['tipo', 'onde', 'valor'], rows.map((r2) => [r2[0], { text: r2[1], cls: 'n' }, r2[2]]))
+    for (const z of r.zero.slice(0, 6)) rows.push(['raiz', `x = ${fmt(z)}`, fmt(ctx.fn(z), 3), 'warn'])
+    if (Number.isFinite(r.max)) rows.push(['máximo', `x = ${fmt(r.xmax)}`, fmt(r.max, 5), 'good'])
+    if (Number.isFinite(r.min)) rows.push(['mínimo', `x = ${fmt(r.xmin)}`, fmt(r.min, 5), 'bad'])
+    host.querySelector('#marks').innerHTML = `<div class="marks">${rows
+      .map(([tipo, onde, val, tone]) => `<div class="mark"><span class="mk" data-tone="${tone}">${tipo}</span><span class="mk-at">${onde}</span><b>${val}</b></div>`)
+      .join('')}</div>`
 
     host.querySelector('#summary').innerHTML = `
       <div class="kpis">
